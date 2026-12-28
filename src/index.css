@@ -1,0 +1,94 @@
+:root {
+  --bg: #f3f6f4;
+  --text: #14261f;
+  --muted: #50635a;
+  --line: #c5d1ca;
+  --accent: #0b6b4b;
+  --on-accent: #ffffff;
+  --code-bg: #e4ebe7;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101a16;
+    --text: #e5eee9;
+    --muted: #9db0a6;
+    --line: #2e4038;
+    --accent: #6fd3ab;
+    --on-accent: #0b1f17;
+    --code-bg: #1a2822;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.75 system-ui, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+main, footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible, pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.hero { padding: clamp(4rem, 14vh, 8rem) 0 clamp(3rem, 9vh, 5rem); }
+h1 {
+  margin: 0;
+  font: 700 clamp(2rem, 8.2vw, 5rem)/1.1 var(--mono);
+  letter-spacing: -0.04em;
+}
+.hero p {
+  max-width: 34rem;
+  margin: 1.5rem 0 2rem;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { text-decoration: underline; }
+
+section {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.75rem 2rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line);
+}
+h2 { margin: 0; font-size: 1.25rem; line-height: 1.4; }
+section p { margin: 0 0 1rem; }
+pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: var(--code-bg);
+  font: 0.9375rem/1.7 var(--mono);
+}
+dl { margin: 0; }
+dt { font-family: var(--mono); font-weight: 600; }
+dd { margin: 0 0 1rem; color: var(--muted); }
+dl > :last-child dd { margin-bottom: 0; }
+
+footer { padding-bottom: 3rem; }
+footer p {
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 40rem) {
+  section { grid-template-columns: minmax(0, 1fr); }
+}
